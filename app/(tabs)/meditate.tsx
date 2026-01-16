@@ -75,28 +75,24 @@ export default function MeditationScreen() {
     });
   };
 
-  // Parallax effect for header image
   const headerTranslateY = scrollY.interpolate({
     inputRange: [0, HEADER_HEIGHT],
     outputRange: [0, -HEADER_HEIGHT / 2],
     extrapolate: "clamp",
   });
 
-  // Fade out header image as user scrolls
   const headerOpacity = scrollY.interpolate({
     inputRange: [0, HEADER_HEIGHT / 2, HEADER_HEIGHT],
     outputRange: [1, 0.5, 0],
     extrapolate: "clamp",
   });
 
-  // Title sticks at top when it reaches the top
   const titleTranslateY = scrollY.interpolate({
     inputRange: [0, HEADER_HEIGHT],
     outputRange: [0, -HEADER_HEIGHT],
     extrapolate: "clamp",
   });
 
-  // Show background only when title is stuck at top
   const titleBackgroundOpacity = scrollY.interpolate({
     inputRange: [HEADER_HEIGHT - 10, HEADER_HEIGHT],
     outputRange: [0, 1],
@@ -149,7 +145,6 @@ export default function MeditationScreen() {
         </ThemedView>
       </Animated.View>
 
-      {/* Scrollable Content */}
       <Animated.ScrollView
         style={styles.scrollView}
         contentContainerStyle={styles.scrollContent}
@@ -160,7 +155,6 @@ export default function MeditationScreen() {
           { useNativeDriver: true }
         )}
       >
-        {/* Spacer for header and title */}
         <View style={styles.headerSpacer} />
 
         <View style={styles.meditationList}>
@@ -177,7 +171,6 @@ export default function MeditationScreen() {
                 contentFit="cover"
               />
 
-              {/* Dark gradient overlay for better text readability */}
               <View style={styles.cardGradientOverlay} />
 
               {/* Content Overlay */}
@@ -199,7 +192,6 @@ export default function MeditationScreen() {
           ))}
         </View>
 
-        {/* Bottom spacing */}
         <View style={styles.bottomSpacer} />
       </Animated.ScrollView>
     </ThemedView>

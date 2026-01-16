@@ -1,18 +1,3 @@
-// import { View, type ViewProps } from 'react-native';
-
-// import { useThemeColor } from '@/hooks/use-theme-color';
-
-// export type ThemedViewProps = ViewProps & {
-//   lightColor?: string;
-//   darkColor?: string;
-// };
-
-// export function ThemedView({ style, lightColor, darkColor, ...otherProps }: ThemedViewProps) {
-//   const backgroundColor = useThemeColor({ light: lightColor, dark: darkColor }, 'background');
-
-//   return <View style={[{ backgroundColor }, style]} {...otherProps} />;
-// }
-
 import { LinearGradient } from "expo-linear-gradient";
 import { View, type ViewProps } from "react-native";
 
@@ -39,7 +24,6 @@ export function ThemedView({
   const colorScheme = useColorScheme();
   const isDark = colorScheme === "dark";
 
-  // Light mode: white → cyan → sky blue
   const lightGradient = [
     "#ffffff", // white (top)
     "#e0f2fe", // very light blue
@@ -47,7 +31,6 @@ export function ThemedView({
     "#7dd3fc", // bright sky blue (bottom)
   ] as const;
 
-  // Dark mode: deep blue → teal → cyan
   const darkGradient = [
     "#1e1f23ff",
     "#141519ff",
@@ -56,7 +39,6 @@ export function ThemedView({
     "#4169e1ff",
   ] as const;
 
-  // If gradient is enabled, use LinearGradient
   if (gradient) {
     return (
       <LinearGradient
@@ -67,6 +49,5 @@ export function ThemedView({
     );
   }
 
-  // Otherwise, use regular View with backgroundColor (your original code)
   return <View style={[{ backgroundColor }, style]} {...otherProps} />;
 }

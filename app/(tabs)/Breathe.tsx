@@ -38,10 +38,6 @@ import Animated, {
   withTiming,
 } from "react-native-reanimated";
 
-// ============================================================
-// CONSTANTS
-// ============================================================
-
 const { width, height } = Dimensions.get("window");
 const CARD_SIZE = (width - 72) / 2;
 const CARD_HEIGHT = (height - 260) / 3.5;
@@ -55,10 +51,6 @@ const springConfig = {
   mass: 0.7,
 };
 
-// ============================================================
-// TYPES
-// ============================================================
-
 interface SubCategory {
   id: string;
   name: string;
@@ -71,10 +63,6 @@ interface Exercise {
   color: string;
   subCategories: SubCategory[];
 }
-
-// ============================================================
-// DATA
-// ============================================================
 
 const BREATHING_EXERCISES: ReadonlyArray<Exercise> = [
   {
@@ -145,10 +133,6 @@ const BREATHING_EXERCISES: ReadonlyArray<Exercise> = [
   },
 ];
 
-// ============================================================
-// ICON COMPONENT
-// ============================================================
-
 const IconComponent = ({
   name,
   color,
@@ -178,10 +162,6 @@ const IconComponent = ({
   }
 };
 
-// ============================================================
-// MAIN COMPONENT
-// ============================================================
-
 export default function BreathingExercise() {
   const router = useRouter();
   const isDark = useColorScheme() === "dark";
@@ -194,9 +174,6 @@ export default function BreathingExercise() {
   const translateY = useSharedValue(0);
   const modalOpacity = useSharedValue(0);
 
-  // -----------------------
-  // Theme Colors
-  // -----------------------
   const theme = useMemo(
     () => ({
       background: isDark ? "#0f1117" : "#f8fafc",
@@ -209,10 +186,6 @@ export default function BreathingExercise() {
     }),
     [isDark]
   );
-
-  // ============================================================
-  // MODAL BEHAVIOR
-  // ============================================================
 
   const closeModal = useCallback(() => {
     modalOpacity.value = withTiming(0, { duration: 240 });
@@ -272,10 +245,6 @@ export default function BreathingExercise() {
     opacity: modalOpacity.value,
   }));
 
-  // ============================================================
-  // EVENT HANDLERS
-  // ============================================================
-
   const handleCardPress = useCallback((exercise: Exercise) => {
     setSelectedExercise(exercise);
     setModalVisible(true);
@@ -288,10 +257,6 @@ export default function BreathingExercise() {
     },
     []
   );
-
-  // ============================================================
-  // RENDERERS
-  // ============================================================
 
   const renderExerciseCard = ({
     item,
@@ -368,10 +333,6 @@ export default function BreathingExercise() {
     </Animated.View>
   );
 
-  // ============================================================
-  // VIEW
-  // ============================================================
-
   return (
     // <SwipeableTabContent tabs={["index", "meditate", "Breathe"]}>
     <ThemedView
@@ -400,7 +361,6 @@ export default function BreathingExercise() {
         />
       </View>
 
-      {/* MODAL */}
       <Modal
         transparent
         visible={modalVisible}
@@ -484,14 +444,9 @@ export default function BreathingExercise() {
   );
 }
 
-// ============================================================
-// STYLES (POLISHED)
-// ============================================================
-
 const styles = StyleSheet.create({
   container: { flex: 1 },
 
-  // HEADER
   content: {
     flex: 1,
     paddingTop: 58,
@@ -513,14 +468,12 @@ const styles = StyleSheet.create({
     lineHeight: 20,
   },
 
-  // GRID
   listContent: { paddingBottom: 40 },
   row: {
     justifyContent: "space-between",
     marginBottom: 10,
   },
 
-  // CARDS
   cardWrapper: { width: CARD_SIZE },
   card: {
     borderRadius: 14,
@@ -554,7 +507,6 @@ const styles = StyleSheet.create({
     lineHeight: 18,
   },
 
-  // MODAL
   modalRoot: { flex: 1 },
   modalOverlay: { ...StyleSheet.absoluteFillObject },
   modalOverlayPress: { flex: 1 },
@@ -616,7 +568,6 @@ const styles = StyleSheet.create({
     lineHeight: 20,
   },
 
-  // SUBCATEGORY LIST
   subCategoryList: {
     paddingHorizontal: 26,
     paddingBottom: 32,

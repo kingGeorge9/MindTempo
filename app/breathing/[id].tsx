@@ -1,4 +1,3 @@
-// app/breathing/[id].tsx
 import { ThemedView } from "@/components/themed-view";
 import { Ionicons } from "@expo/vector-icons";
 import { useLocalSearchParams, useRouter } from "expo-router";
@@ -55,9 +54,6 @@ interface ExerciseConfig {
   cycles: number;
 }
 
-/* -------------------------
-   EXERCISES (unchanged)
-   ------------------------- */
 const EXERCISES: Record<string, ExerciseConfig> = {
   "1a": {
     id: "1a",
@@ -271,9 +267,6 @@ const EXERCISES: Record<string, ExerciseConfig> = {
   },
 };
 
-/* -------------------------
-   Component
-   ------------------------- */
 export default function BreathingDetail() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const router = useRouter();
@@ -287,13 +280,11 @@ export default function BreathingDetail() {
   const [isCompleted, setIsCompleted] = useState(false);
   const animationFrameRef = useRef<number | null>(null);
 
-  // Reanimated shared values
   const scale = useSharedValue(0.7); // breathing circle main scale
   const opacity = useSharedValue(0.6); // breathing circle opacity
   const rotation = useSharedValue(0); // rotating border
   const fadeAnim = useSharedValue(0); // back button / header fade
 
-  // pattern animated background value (0 -> resting, 1 -> played)
   const bgAnim = useSharedValue(0);
 
   const exercise = EXERCISES[id || "1a"] || EXERCISES["1a"];
@@ -525,7 +516,6 @@ export default function BreathingDetail() {
     bgAnim,
   ]);
 
-  // cleanup
   useEffect(() => {
     return () => {
       if (animationFrameRef.current) {
@@ -537,7 +527,6 @@ export default function BreathingDetail() {
     };
   }, []);
 
-  // Animated styles
   const circleStyle = useAnimatedStyle(() => ({
     transform: [{ scale: scale.value }],
     opacity: opacity.value,
@@ -565,7 +554,6 @@ export default function BreathingDetail() {
     transform: [{ rotate: `${rotation.value}deg` }],
   }));
 
-  // pattern "fall back" animated style (scale/opacity/translateY)
   const patternAnimatedStyle = useAnimatedStyle(() => {
     // bgAnim: 0 (rest) -> 1 (playing)
     const s = interpolate(bgAnim.value, [0, 1], [1, 0.92], Extrapolate.CLAMP);
@@ -589,9 +577,6 @@ export default function BreathingDetail() {
     setIsPlaying((p) => !p);
   };
 
-  /* -------------------------
-     Render
-     ------------------------- */
   return (
     <ThemedView gradient style={styles.container}>
       {/* Back Button */}
@@ -608,7 +593,6 @@ export default function BreathingDetail() {
         </TouchableOpacity>
       </Animated.View>
 
-      {/* Header - keep above circle at all times */}
       <View style={[styles.header, { zIndex: 50 }]}>
         <Text style={[styles.category, { color: theme.text }]}>
           {exercise.category}
@@ -634,7 +618,6 @@ export default function BreathingDetail() {
               borderColor: `${exercise.color}30`,
             },
             pulseStyle,
-            // stacking: when playing circle should be above pattern; we'll set zIndex on main circle container below
           ]}
         />
 
@@ -647,7 +630,7 @@ export default function BreathingDetail() {
             styles.breathingCircle,
             { backgroundColor: `${exercise.color}40` },
             circleStyle,
-            // Put circle on top while playing, otherwise lower zIndex
+
             { zIndex: isPlaying ? 20 : 5 },
           ]}
         >
@@ -739,9 +722,6 @@ export default function BreathingDetail() {
   );
 }
 
-/* -------------------------
-   Styles
-   ------------------------- */
 const styles = StyleSheet.create({
   container: {
     flex: 1,
@@ -792,7 +772,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: 15,
   },
 
-  /* animation wrapper sits in the middle of the screen and does not push bottom section */
   animationWrapper: {
     width: CIRCLE_SIZE * 1.4,
     height: CIRCLE_SIZE * 1.4,
